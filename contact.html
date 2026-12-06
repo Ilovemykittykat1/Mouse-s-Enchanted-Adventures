@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Contact | Mouse's Enchanted Adventures</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="xmas.css">
+
+
+
+
+
+
+
+
+
+
+
+</head>
+<body>
+
+<div class="caterpillar">🐛</div>
+
+<header class="topbar">
+  <a class="logo" href="index.html">
+    <span class="logoMark">🐾</span>
+    <span>Mouse's Enchanted Adventures</span>
+  </a>
+  <nav>
+    <button class="menuBtn" onclick="toggleMenu()">Menu</button>
+    <ul id="navMenu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="product.html">Products</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a class="cafe" href="cafe-door.html">Enter Café</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="contact-layout">
+    <div class="contact-info">
+      <div class="eyebrow">Send a magical message</div>
+      <h1>Get in <span>Touch</span></h1>
+      <p>Have a question about Mouse's Enchanted Adventures, products, characters, or the enchanted café? Send a message and I will get back to you.</p>
+      <div class="contact-note">
+        <h2>Mouse is listening</h2>
+        <p>Your message goes directly through the contact form, so you can reach out anytime.</p>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="form-inner">
+        <h2 class="form-title">Contact Form</h2>
+        <p class="form-subtitle">Fill this out and send your message through the enchanted portal.</p>
+        <form action="https://formspree.io/f/xqapkayz" method="POST">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" name="name" placeholder="Enter your name" required/>
+          </div>
+          <div class="form-group">
+            <label>Your Email</label>
+            <input type="email" name="email" placeholder="Enter your email" required/>
+          </div>
+          <div class="form-group">
+            <label>Your Message</label>
+            <textarea name="message" rows="5" placeholder="Write your message here" required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="extra-links">
+    <div class="extra-card">
+      <h3>Products</h3>
+      <p>Browse Mouse's Enchanted Adventures products and magical items.</p>
+    </div>
+    <div class="extra-card">
+      <h3>Characters</h3>
+      <p>Meet Mouse, Bat, Devlin, Katherina, Ivera, and Christan in the enchanted world.</p>
+    </div>
+    <div class="extra-card">
+      <h3>Café</h3>
+      <p>Step into the enchanted café for games, magic, tarot, and more.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-social-title">Follow the Adventure</div>
+
+  <div class="footer-social-row">
+    <a href="https://www.facebook.com/profile.php?id=61575952349929" target="_blank" class="footer-social-btn">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook"/>
+      Facebook
+    </a>
+
+    <a href="https://www.youtube.com/@Mouse-Enchanted-Adventures" target="_blank" class="footer-social-btn">
+      <svg viewBox="0 0 24 24" fill="#FF0000" xmlns="http://www.w3.org/2000/svg">
+        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+      </svg>
+      YouTube
+    </a>
+
+    <a href="https://www.instagram.com/mousesenchantedadventures2025/" target="_blank" class="footer-social-btn">
+      Instagram
+    </a>
+
+    <a href="https://www.tiktok.com/@mouseenchantedadventures" target="_blank" class="footer-social-btn">
+      TikTok
+    </a>
+  </div>
+
+  <div class="footer-divider"></div>
+  <p class="footer-copy">&copy; 2025 Mouse's Enchanted Adventures. All rights reserved.</p>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById("navMenu").classList.toggle("show");
+}
+</script>
+<script src="xmas.js"></script>
+</body>
+</html>

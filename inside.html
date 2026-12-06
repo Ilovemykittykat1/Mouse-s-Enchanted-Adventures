@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Inside the Enchanted Café | Mouse's Enchanted Adventures</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="xmas.css">
+
+
+</head>
+
+<body class="velvet">
+
+<div class="magic" id="magic"></div>
+
+<!-- NAVIGATION -->
+
+<header class="topbar">
+
+  <a class="logo" href="index.html">
+    <span class="logoMark">🐾</span>
+    <span>Mouse's Enchanted Adventures</span>
+  </a>
+
+  <nav aria-label="Main navigation">
+
+    <button
+      class="menuBtn"
+      id="menuButton"
+      type="button"
+      aria-expanded="false"
+      aria-controls="navMenu"
+      onclick="toggleMenu()"
+    >
+      Menu
+    </button>
+
+    <ul id="navMenu">
+
+      <li>
+        <a href="index.html">Home</a>
+      </li>
+
+      <li>
+        <a href="product.html">Products</a>
+      </li>
+
+      <li>
+        <a href="about.html">About</a>
+      </li>
+
+      <li>
+        <a href="contact.html">Contact</a>
+      </li>
+
+      <li>
+        <a class="cafe" href="cafe-door.html">
+          Enter Café
+        </a>
+      </li>
+
+    </ul>
+
+  </nav>
+
+</header>
+
+<!-- MAIN CONTENT -->
+
+<main class="page">
+
+  <!-- CAFE PICTURE -->
+
+  <section class="cafe-image-wrap">
+
+    <div class="cafe-image-inner">
+
+      <img
+        src="images/inside.png"
+        alt="Inside Mouse's Enchanted Café"
+        width="1600"
+        height="900"
+      >
+
+    </div>
+
+  </section>
+
+  <!-- INTRODUCTION -->
+
+  <section class="intro-card">
+
+    <div class="badge">
+      Inside the enchanted café
+    </div>
+
+    <h1>
+      Choose Your <span>Magic</span>
+    </h1>
+
+    <p>
+      Welcome inside Mouse's Enchanted Café.
+      Pick a magical activity, explore the café,
+      and follow the sparkle into your next adventure.
+    </p>
+
+  </section>
+
+  <!-- ACTIVITIES -->
+
+  <section
+    class="activities-grid"
+    aria-label="Magical café activities"
+  >
+
+    <!-- POTION BAR -->
+
+    <a
+      href="potion-bar.html"
+      class="activity-card"
+    >
+
+      <span
+        class="activity-icon"
+        aria-hidden="true"
+      >
+        🧪
+      </span>
+
+      <div class="activity-name">
+        Potion Bar
+      </div>
+
+      <div class="activity-desc">
+        Mix a magical potion and reveal your fate.
+      </div>
+
+    </a>
+
+    <!-- GAME TABLE -->
+
+    <a
+      href="game.html"
+      class="activity-card"
+    >
+
+      <span
+        class="activity-icon"
+        aria-hidden="true"
+      >
+        🎲
+      </span>
+
+      <div class="activity-name">
+        Game Table
+      </div>
+
+      <div class="activity-desc">
+        Challenge Mouse, Bat, Devlin,
+        Katherina, Ivera, or Christan
+        in a magical game.
+      </div>
+
+    </a>
+
+    <!-- TAROT -->
+
+    <a
+      href="tarot.html"
+      class="activity-card"
+    >
+
+      <span
+        class="activity-icon"
+        aria-hidden="true"
+      >
+        🔮
+      </span>
+
+      <div class="activity-name">
+        Tarot Reading
+      </div>
+
+      <div class="activity-desc">
+        Pick a card and reveal
+        your enchanted fortune.
+      </div>
+
+    </a>
+
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="footer-social-title">
+    Follow the Adventure
+  </div>
+
+  <div class="footer-social-row">
+
+    <!-- FACEBOOK -->
+
+    <a
+      href="https://www.facebook.com/profile.php?id=61575952349929"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="footer-social-btn"
+    >
+
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg"
+        alt=""
+      >
+
+      Facebook
+
+    </a>
+
+    <!-- YOUTUBE -->
+
+    <a
+      href="https://www.youtube.com/@Mouse-Enchanted-Adventures"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="footer-social-btn"
+    >
+
+      <svg
+        viewBox="0 0 24 24"
+        fill="#FF0000"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+
+        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+
+      </svg>
+
+      YouTube
+
+    </a>
+
+    <!-- INSTAGRAM -->
+
+    <a
+      href="https://www.instagram.com/mousesenchantedadventures2025/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="footer-social-btn"
+    >
+      Instagram
+    </a>
+
+    <!-- TIKTOK -->
+
+    <a
+      href="https://www.tiktok.com/@mouseenchantedadventures"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="footer-social-btn"
+    >
+      TikTok
+    </a>
+
+  </div>
+
+  <div class="footer-divider"></div>
+
+  <p class="footer-copy">
+    &copy; 2025 Mouse's Enchanted Adventures.
+    All rights reserved.
+  </p>
+
+</footer>
+
+<script>
+
+/* MOBILE MENU */
+
+function toggleMenu() {
+
+  const menu = document.getElementById("navMenu");
+  const button = document.getElementById("menuButton");
+
+  const isOpen = menu.classList.toggle("show");
+
+  button.setAttribute(
+    "aria-expanded",
+    String(isOpen)
+  );
+
+}
+
+/* FLOATING MAGIC */
+
+const magic = document.getElementById("magic");
+
+if (
+  magic &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
+
+  for (let i = 0; i < 24; i++) {
+
+    const orb = document.createElement("div");
+
+    orb.className = "orb";
+
+    const size = Math.random() * 8 + 4;
+
+    orb.style.width = size + "px";
+    orb.style.height = size + "px";
+
+    orb.style.left = Math.random() * 100 + "%";
+
+    orb.style.animationDelay =
+      Math.random() * 9 + "s";
+
+    orb.style.setProperty(
+      "--time",
+      Math.random() * 8 + 7 + "s"
+    );
+
+    magic.appendChild(orb);
+
+  }
+
+}
+
+</script>
+
+<script src="xmas.js"></script>
+</body>
+</html>

@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Potion Bar | Mouse's Enchanted Adventures</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#f4f5f8;
+  --cream:#ffffff;
+  --pink:#f4f5f8;
+  --purple:#f4f5f8;
+  --blue:#f4f5f8;
+  --yellow:#f4f5f8;
+  --ink:#f4f5f8;
+  --soft:#f4f5f8;
+  --white:#ffffff;
+  --shadow:0 18px 45px rgba(227,230,235,0.16);
+  --border:rgba(255,255,255,0.78);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Nunito",sans-serif;
+  background:radial-gradient(circle at 10% 10%,rgba(185,191,201,0.35),transparent 28%),
+    radial-gradient(circle at 90% 15%,rgba(213,217,224,0.28),transparent 26%),
+    linear-gradient(135deg,#4d0c1c,#4d0c1c 48%,#4d0c1c);
+  color:var(--ink);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:radial-gradient(circle,rgba(77,12,28,0.9) 0 3px,transparent 4px),
+    radial-gradient(circle,rgba(213,217,224,0.65) 0 2px,transparent 3px);
+  background-size:160px 160px,110px 110px;
+  background-position:20px 40px,80px 10px;
+  pointer-events:none;
+  z-index:0;
+}
+header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:18px 34px;
+  background:rgba(77,12,28,0.92);
+  backdrop-filter:blur(16px);
+  box-shadow:0 10px 30px rgba(69,10,24,0.08);
+}
+.site-logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  color:var(--ink);
+  font-family:"Baloo 2",sans-serif;
+  font-size:1.55rem;
+  font-weight:800;
+  line-height:1;
+}
+.logo-mark{
+  width:52px;
+  height:52px;
+  display:grid;
+  place-items:center;
+  border-radius:18px;
+  background:linear-gradient(135deg,#d5d9e0,#d5d9e0);
+  box-shadow:0 10px 24px rgba(213,217,224,0.28);
+  font-size:1.45rem;
+}
+nav ul{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+nav a{
+  text-decoration:none;
+  color:var(--ink);
+  font-family:"Baloo 2",sans-serif;
+  font-size:1.05rem;
+  font-weight:800;
+  padding:10px 16px;
+  border-radius:999px;
+  transition:0.2s ease;
+}
+nav a:hover,
+nav a.active{
+  background:#4d0c1c;
+  color:var(--purple);
+  box-shadow:0 10px 24px rgba(69,10,24,0.08);
+}
+.cafe-link{
+  color:#ffffff;
+  background:linear-gradient(135deg,var(--purple),var(--pink));
+  box-shadow:0 12px 28px rgba(185,191,201,0.25);
+}
+.menu-toggle{
+  display:none;
+  border:0;
+  background:#4d0c1c;
+  color:var(--ink);
+  width:46px;
+  height:46px;
+  border-radius:15px;
+  font-size:1.5rem;
+  cursor:pointer;
+  box-shadow:0 10px 24px rgba(69,10,24,0.12);
+}
+main{
+  position:relative;
+  z-index:1;
+  width:min(1040px,calc(100% - 36px));
+  margin:0 auto;
+  padding:42px 0 70px;
+}
+.hero-card{
+  background:rgba(77,12,28,0.72);
+  border:2px solid var(--border);
+  border-radius:38px;
+  padding:36px;
+  box-shadow:var(--shadow);
+  text-align:center;
+  margin-bottom:26px;
+}
+.eyebrow{
+  display:inline-flex;
+  background:var(--ink);
+  color:var(--yellow);
+  font-family:"Baloo 2",sans-serif;
+  font-size:0.95rem;
+  font-weight:800;
+  padding:9px 18px;
+  border-radius:999px;
+  margin-bottom:20px;
+}
+h1{
+  font-family:"Playfair Display",serif;
+  font-size:clamp(3rem,6vw,5.7rem);
+  line-height:0.9;
+  color:var(--purple);
+  letter-spacing:-2px;
+  margin-bottom:18px;
+}
+h1 span{
+  color:var(--pink);
+  display:block;
+}
+.page-subtitle{
+  max-width:680px;
+  margin:0 auto;
+  color:var(--soft);
+  font-size:1.12rem;
+  line-height:1.7;
+  font-weight:800;
+}
+.top-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-bottom:24px;
+}
+.level-badge,
+.book-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  background:#4d0c1c;
+  color:var(--purple);
+  border:0;
+  border-radius:999px;
+  padding:12px 20px;
+  font-family:"Baloo 2",sans-serif;
+  font-size:1rem;
+  font-weight:800;
+  box-shadow:0 12px 26px rgba(69,10,24,0.1);
+}
+.book-btn{
+  cursor:pointer;
+}
+.book-btn .count{
+  color:var(--pink);
+}
+.result-banner{
+  text-align:center;
+  background:rgba(77,12,28,0.72);
+  border:2px solid var(--border);
+  border-radius:28px;
+  padding:18px;
+  box-shadow:var(--shadow);
+  margin-bottom:18px;
+}
+.result-name{
+  font-family:"Playfair Display",serif;
+  font-size:2rem;
+  font-weight:800;
+}
+.result-desc{
+  color:var(--soft);
+  font-weight:800;
+  font-style:italic;
+  margin-top:4px;
+}
+.fail-emoji{
+  font-size:2.7rem;
+}
+.fail-title{
+  font-family:"Baloo 2",sans-serif;
+  font-size:1.4rem;
+  color:var(--purple);
+  font-weight:800;
+}
+.brew-panel{
+  background:linear-gradient(135deg,var(--blue),var(--yellow),var(--pink));
+  padding:18px;
+  border-radius:38px;
+  box-shadow:var(--shadow);
+  margin-bottom:28px;
+}
+.brew-inner{
+  background:#4d0c1c;
+  border:10px solid rgba(255,255,255,0.82);
+  border-radius:28px;
+  padding:26px;
+}
+.brew-area{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+}
+.cauldron-wrap{
+  position:relative;
+  width:260px;
+  height:240px;
+  margin:0 auto;
+}
+.cauldron-glow{
+  position:absolute;
+  bottom:8px;
+  left:50%;
+  transform:translateX(-50%);
+  width:190px;
+  height:42px;
+  border-radius:50%;
+  background:radial-gradient(ellipse,rgba(213,217,224,0.35),transparent);
+  animation:glowPulse 2s ease-in-out infinite alternate;
+}
+.cauldron-glow.brewing{
+  background:radial-gradient(ellipse,rgba(185,191,201,0.75),transparent);
+  animation:glowPulse 0.4s ease-in-out infinite alternate;
+}
+@keyframes glowPulse{
+  0%{opacity:0.55;transform:translateX(-50%) scale(0.95)}
+  100%{opacity:1;transform:translateX(-50%) scale(1.05)}
+}
+.cauldron-body{
+  position:absolute;
+  bottom:28px;
+  left:50%;
+  transform:translateX(-50%);
+  width:200px;
+  height:145px;
+  background:linear-gradient(180deg,#b9bfc9,#b9bfc9 42%,#450a18);
+  border-radius:0 0 50% 50%;
+  border:4px solid #d5d9e0;
+  border-top:none;
+  overflow:hidden;
+}
+.cauldron-liquid{
+  position:absolute;
+  top:18px;
+  left:5%;
+  right:5%;
+  bottom:0;
+  background:linear-gradient(180deg,rgba(185,191,201,0.6),rgba(213,217,224,0.38));
+  border-radius:0 0 50% 50%;
+  transition:background 0.5s;
+}
+.cauldron-liquid.has-items{
+  background:linear-gradient(180deg,rgba(213,217,224,0.75),rgba(185,191,201,0.55));
+}
+.cauldron-liquid.brewing-liq{
+  animation:liquidBubble 0.3s ease-in-out infinite alternate;
+}
+@keyframes liquidBubble{
+  0%{transform:scaleY(1)}
+  100%{transform:scaleY(1.03)}
+}
+.bubble{
+  position:absolute;
+  border-radius:50%;
+  background:rgba(77,12,28,0.65);
+  border:1px solid rgba(255,255,255,0.9);
+  animation:bubbleRise var(--dur,2s) ease-in-out var(--del,0s) infinite;
+}
+@keyframes bubbleRise{
+  0%{transform:translateY(0) scale(1);opacity:0.7}
+  50%{opacity:1}
+  100%{transform:translateY(-55px) scale(0.3);opacity:0}
+}
+.cauldron-rim{
+  position:absolute;
+  bottom:155px;
+  left:50%;
+  transform:translateX(-50%);
+  width:220px;
+  height:26px;
+  background:linear-gradient(180deg,#d5d9e0,#d5d9e0);
+  border-radius:12px 12px 0 0;
+  border:3px solid #ffffff;
+  border-bottom:none;
+}
+.cauldron-handle{
+  position:absolute;
+  bottom:90px;
+  width:26px;
+  height:44px;
+  border:5px solid #b9bfc9;
+}
+.cauldron-handle.left{
+  left:4px;
+  border-radius:14px 0 0 14px;
+  border-right:none;
+}
+.cauldron-handle.right{
+  right:4px;
+  border-radius:0 14px 14px 0;
+  border-left:none;
+}
+.cauldron-leg{
+  position:absolute;
+  bottom:0;
+  width:14px;
+  height:30px;
+  background:#b9bfc9;
+  border-radius:0 0 6px 6px;
+}
+.cauldron-leg.l1{left:calc(50% - 54px)}
+.cauldron-leg.l2{left:calc(50% - 7px)}
+.cauldron-leg.l3{left:calc(50% + 40px)}
+.floating-ingredient{
+  position:absolute;
+  font-size:24px;
+  animation:ingFloat 2s ease-in-out var(--del,0s) infinite alternate;
+  filter:drop-shadow(0 0 6px rgba(255,255,255,0.9));
+}
+@keyframes ingFloat{
+  0%{transform:translateY(0) rotate(-3deg)}
+  100%{transform:translateY(-7px) rotate(3deg)}
+}
+.steam{
+  position:absolute;
+  font-size:18px;
+  opacity:0.65;
+  animation:steamRise var(--dur,1.8s) ease-out var(--del,0s) infinite;
+}
+@keyframes steamRise{
+  0%{transform:translateY(0) scale(1);opacity:0.65}
+  100%{transform:translateY(-35px) scale(1.4);opacity:0}
+}
+.selected-chips{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  min-height:34px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.selected-chips .hint{
+  color:var(--soft);
+  font-size:0.9rem;
+  font-weight:800;
+  font-style:italic;
+}
+.chip{
+  background:#4d0c1c;
+  border:2px solid rgba(185,191,201,0.14);
+  border-radius:999px;
+  padding:6px 12px;
+  font-size:0.9rem;
+  color:var(--purple);
+  display:flex;
+  align-items:center;
+  gap:5px;
+  font-weight:800;
+}
+.brew-buttons{
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.btn-brew,
+.btn-back,
+.sb-close{
+  border:0;
+  border-radius:999px;
+  padding:14px 28px;
+  background:linear-gradient(135deg,var(--purple),var(--pink));
+  color:#ffffff;
+  font-family:"Baloo 2",sans-serif;
+  font-size:1.05rem;
+  font-weight:800;
+  cursor:pointer;
+  text-decoration:none;
+  box-shadow:0 14px 28px rgba(185,191,201,0.25);
+  transition:0.2s ease;
+}
+.btn-brew:hover:not(:disabled),
+.btn-back:hover,
+.sb-close:hover{
+  transform:translateY(-3px);
+}
+.btn-brew:disabled{
+  opacity:0.45;
+  cursor:not-allowed;
+}
+.ingredients-shelf{
+  background:rgba(77,12,28,0.72);
+  border:2px solid var(--border);
+  border-radius:38px;
+  padding:28px;
+  box-shadow:var(--shadow);
+  margin-bottom:26px;
+}
+.shelf-title{
+  font-family:"Baloo 2",sans-serif;
+  font-size:1.25rem;
+  color:var(--purple);
+  text-align:center;
+  margin-bottom:18px;
+  font-weight:800;
+}
+.shelf-grid{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:14px;
+  max-width:760px;
+  margin:0 auto;
+}
+.ingredient-bottle{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  cursor:grab;
+  transition:0.2s ease;
+  user-select:none;
+}
+.ingredient-bottle:hover:not(.disabled){
+  transform:scale(1.12) translateY(-5px);
+}
+.ingredient-bottle.disabled{
+  opacity:0.35;
+  cursor:not-allowed;
+  pointer-events:none;
+}
+.bottle-body{
+  width:58px;
+  height:70px;
+  background:linear-gradient(180deg,#4d0c1c,#4d0c1c);
+  border:2px solid rgba(185,191,201,0.22);
+  border-radius:10px 10px 17px 17px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:26px;
+  position:relative;
+  box-shadow:0 12px 24px rgba(69,10,24,0.08);
+}
+.bottle-cork{
+  position:absolute;
+  top:-8px;
+  left:50%;
+  transform:translateX(-50%);
+  width:24px;
+  height:11px;
+  background:linear-gradient(180deg,#d5d9e0,#b9bfc9);
+  border-radius:5px 5px 0 0;
+}
+.bottle-label{
+  font-size:0.68rem;
+  color:var(--soft);
+  text-align:center;
+  max-width:70px;
+  line-height:1.1;
+  font-weight:900;
+}
+.particles-overlay{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:500;
+  overflow:hidden;
+}
+.particle{
+  position:absolute;
+  animation:particleFly var(--dur,2s) ease-out var(--del,0s) forwards;
+}
+@keyframes particleFly{
+  0%{transform:translateY(0) translateX(0) scale(1);opacity:1}
+  100%{transform:translateY(var(--dy,-40px)) translateX(var(--dx,10px)) scale(0.3);opacity:0}
+}
+.char-reaction{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#4d0c1c;
+  border:2px solid rgba(255,255,255,0.9);
+  border-radius:26px;
+  padding:14px 20px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  z-index:600;
+  animation:slideUpFixed 0.4s ease;
+  max-width:90%;
+  box-shadow:var(--shadow);
+}
+@keyframes slideUpFixed{
+  0%{transform:translateX(-50%) translateY(30px);opacity:0}
+  100%{transform:translateX(-50%) translateY(0);opacity:1}
+}
+.char-reaction .char-emoji{
+  font-size:2rem;
+}
+.char-reaction .char-name{
+  font-size:0.85rem;
+  color:var(--purple);
+  font-family:"Baloo 2",sans-serif;
+  font-weight:800;
+}
+.char-reaction .char-says{
+  font-size:0.9rem;
+  color:var(--ink);
+  font-weight:800;
+  font-style:italic;
+}
+.levelup-overlay,
+.spellbook-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(69,10,24,0.65);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:800;
+  animation:fadeIn 0.3s ease;
+  padding:20px;
+}
+@keyframes fadeIn{
+  0%{opacity:0}
+  100%{opacity:1}
+}
+@keyframes slideUp{
+  0%{transform:translateY(20px);opacity:0}
+  100%{transform:translateY(0);opacity:1}
+}
+.levelup-card,
+.spellbook{
+  background:#4d0c1c;
+  border:10px solid rgba(255,255,255,0.82);
+  border-radius:30px;
+  padding:30px;
+  box-shadow:var(--shadow);
+  text-align:center;
+}
+.levelup-card{
+  max-width:420px;
+}
+.levelup-card .lu-emoji{
+  font-size:3.2rem;
+  margin-bottom:8px;
+}
+.levelup-card .lu-label{
+  font-family:"Baloo 2",sans-serif;
+  font-size:1rem;
+  color:var(--pink);
+  font-weight:800;
+  letter-spacing:2px;
+}
+.levelup-card .lu-title{
+  font-family:"Playfair Display",serif;
+  font-size:2.4rem;
+  color:var(--purple);
+  line-height:1;
+}
+.levelup-card .lu-hint{
+  color:var(--soft);
+  font-size:0.9rem;
+  font-weight:800;
+  margin-top:14px;
+}
+.spellbook{
+  max-width:650px;
+  width:100%;
+  max-height:80vh;
+  overflow-y:auto;
+}
+.spellbook h2{
+  font-family:"Playfair Display",serif;
+  font-size:2.4rem;
+  color:var(--purple);
+  margin-bottom:6px;
+}
+.sb-count{
+  color:var(--soft);
+  font-size:0.95rem;
+  font-weight:800;
+  margin-bottom:14px;
+}
+.sb-progress{
+  height:8px;
+  background:#4d0c1c;
+  border-radius:999px;
+  margin-bottom:20px;
+  overflow:hidden;
+}
+.sb-progress-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--blue),var(--pink));
+  border-radius:999px;
+}
+.sb-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+  gap:12px;
+}
+.spell-card{
+  background:#4d0c1c;
+  border:2px solid rgba(185,191,201,0.12);
+  border-radius:20px;
+  padding:16px;
+  min-height:120px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.spell-card .sc-name{
+  font-family:"Baloo 2",sans-serif;
+  font-size:1rem;
+  color:var(--purple);
+  font-weight:800;
+}
+.spell-card .sc-desc{
+  font-size:0.82rem;
+  color:var(--soft);
+  font-weight:800;
+  font-style:italic;
+  line-height:1.35;
+}
+.spell-card .sc-ingredients{
+  display:flex;
+  gap:5px;
+  margin-top:auto;
+  font-size:1.15rem;
+}
+.spell-card.mystery{
+  align-items:center;
+  justify-content:center;
+}
+.spell-card.mystery .sc-q{
+  font-size:2.2rem;
+  opacity:0.32;
+}
+.spell-card.mystery .sc-hint{
+  font-size:0.82rem;
+  color:var(--soft);
+  font-weight:800;
+  font-style:italic;
+}
+footer{
+  position:relative;
+  z-index:1;
+  background:rgba(77,12,28,0.86);
+  border-top:2px solid rgba(255,255,255,0.76);
+  padding:30px 20px;
+  text-align:center;
+  color:var(--soft);
+  font-weight:800;
+}
+@media(max-width:760px){
+  header{
+    padding:14px 18px;
+  }
+  .site-logo{
+    font-size:1.16rem;
+  }
+  .logo-mark{
+    width:44px;
+    height:44px;
+  }
+  .menu-toggle{
+    display:block;
+  }
+  nav ul{
+    display:none;
+    position:absolute;
+    top:78px;
+    right:18px;
+    width:230px;
+    flex-direction:column;
+    align-items:stretch;
+    gap:8px;
+    background:#4d0c1c;
+    border:2px solid rgba(255,255,255,0.9);
+    border-radius:22px;
+    padding:14px;
+    box-shadow:var(--shadow);
+  }
+  nav ul.show{
+    display:flex;
+  }
+  nav a{
+    display:block;
+    text-align:center;
+  }
+  main{
+    width:min(100% - 24px,1040px);
+    padding-top:26px;
+  }
+  .hero-card{
+    padding:28px 22px;
+  }
+  .top-bar{
+    justify-content:center;
+  }
+}
+@media(max-width:600px){
+  .brew-inner{
+    padding:20px 14px;
+  }
+  .shelf-grid{
+    gap:8px;
+  }
+  .bottle-body{
+    width:48px;
+    height:58px;
+    font-size:21px;
+  }
+  .sb-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+/* Matching site nav and footer */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:18px;
+  padding:14px 24px;
+  background:rgba(77,12,28,.9);
+  backdrop-filter:blur(14px);
+  box-shadow:0 12px 34px rgba(69,10,24,.12);
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  color:var(--deep, #ffffff);
+  font-family:"Baloo 2",sans-serif;
+  font-weight:800;
+  font-size:1.35rem;
+  line-height:1;
+}
+.logoMark{
+  width:46px;
+  height:46px;
+  border-radius:16px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,var(--yellow),var(--pink));
+  box-shadow:0 10px 22px rgba(213,217,224,.28);
+}
+nav ul{display:flex;gap:10px;list-style:none}
+nav a{
+  text-decoration:none;
+  color:var(--deep, #ffffff);
+  font-family:"Baloo 2",sans-serif;
+  font-weight:800;
+  padding:9px 15px;
+  border-radius:18px;
+}
+nav a:hover{background:var(--white);color:var(--pink)}
+nav .cafe{
+  background:linear-gradient(135deg,var(--purple),var(--pink));
+  color:var(--white);
+}
+.menuBtn{display:none;border:0;border-radius:14px;background:var(--deep, #450a18);color:var(--white);padding:10px 14px;font-weight:900}
+footer{
+  position:relative;
+  z-index:1;
+  background:rgba(77,12,28,0.86);
+  border-top:2px solid rgba(255,255,255,0.76);
+  padding:38px 20px 30px;
+  text-align:center;
+  color:var(--soft);
+  box-shadow:0 -10px 28px rgba(69,10,24,0.05);
+  margin-top:70px;
+}
+footer a{
+  color:var(--purple);
+  font-weight:800;
+  text-decoration:none;
+}
+.footer-social-title{
+  font-family:"Baloo 2",sans-serif;
+  font-size:1rem;
+  letter-spacing:1px;
+  color:var(--ink);
+  margin-bottom:15px;
+  font-weight:800;
+}
+.footer-social-row{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+.footer-social-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 16px;
+  border-radius:999px;
+  background:#4d0c1c;
+  color:var(--ink);
+  font-family:"Baloo 2",sans-serif;
+  font-size:0.95rem;
+  font-weight:800;
+  box-shadow:0 10px 22px rgba(69,10,24,0.08);
+  transition:0.2s ease;
+}
+.footer-social-btn:hover{
+  transform:translateY(-2px);
+  color:var(--purple);
+}
+.footer-social-btn img,
+.footer-social-btn svg{
+  width:20px;
+  height:20px;
+  flex-shrink:0;
+}
+.footer-divider{
+  width:220px;
+  height:2px;
+  border-radius:20px;
+  background:linear-gradient(90deg,transparent,var(--pink),var(--purple),transparent);
+  margin:16px auto;
+}
+.footer-copy{
+  font-size:0.88rem;
+  opacity:0.75;
+  font-weight:700;
+}
+@media(max-width:900px){
+  .menuBtn{display:block}
+  nav ul{
+    display:none;
+    position:absolute;
+    top:76px;
+    right:18px;
+    width:230px;
+    flex-direction:column;
+    background:var(--white);
+    padding:14px;
+    border-radius:24px;
+    box-shadow:0 22px 44px rgba(69,10,24,.18);
+  }
+  nav ul.show{display:flex}
+  nav a{display:block;text-align:center}
+}
+@media(max-width:560px){
+  .topbar{padding:12px}
+  .logo{font-size:1rem}
+  .logoMark{width:40px;height:40px}
+}
+
+</style>
+
+<style>
+/* COLOUR CHANGES ONLY */
+:root{
+  --deep:#f4f5f8 !important;
+  --cream:#2a0610 !important;
+  --pink:#f4f5f8 !important;
+  --purple:#f4f5f8 !important;
+  --blue:#f4f5f8 !important;
+  --yellow:#ffffff !important;
+  --ink:#f4f5f8 !important;
+  --soft:#f4f5f8 !important;
+  --white:#3a0814 !important;
+  --border:rgba(244,245,248,.50) !important;
+}
+html,body{background:#2a0610 !important;color:#ffffff !important}
+body{
+  background:radial-gradient(circle at 10% 10%,rgba(224,36,63,.20),transparent 28%),
+    radial-gradient(circle at 90% 15%,rgba(224,36,63,.14),transparent 26%),
+    #2a0610 !important;
+}
+body::before{
+  background-image:radial-gradient(circle,rgba(224,36,63,.55) 0 3px,transparent 4px),
+    radial-gradient(circle,rgba(77,12,28,.32) 0 2px,transparent 3px) !important;
+}
+
+/* SAME NAV LOOK AS REFERENCE */
+.topbar{
+  background:rgba(42,6,16,.96) !important;
+  border-bottom:2px solid #e0243f !important;
+}
+.logo,nav a{color:#ffffff !important}
+.logoMark{
+  background:linear-gradient(135deg,#e0243f,#d5d9e0) !important;
+  color:#ffffff !important;
+}
+nav a:hover{background:#e0243f !important;color:#ffffff !important}
+nav .cafe{background:#e0243f !important;color:#ffffff !important}
+.menuBtn{background:#450a18 !important;color:#ffffff !important}
+
+/* POTION BAR COLOURS */
+.hero-card,.result-banner,.ingredients-shelf{
+  background:rgba(42,6,16,.95) !important;
+  border-color:rgba(224,36,63,.50) !important;
+}
+.eyebrow{background:#e0243f !important;color:#ffffff !important}
+h1{color:#ffffff !important}
+h1 span{color:#f4f5f8 !important}
+.page-subtitle,.result-desc,.selected-chips .hint,.bottle-label{
+  color:#ffffff !important;
+}
+.level-badge,.book-btn,.chip{
+  background:#3a0814 !important;
+  color:#f4f5f8 !important;
+}
+.brew-panel{
+  background:linear-gradient(135deg,#e0243f,#3a0814,#d5d9e0) !important;
+}
+.brew-inner{
+  background:#2a0610 !important;
+  border-color:rgba(224,36,63,.55) !important;
+}
+.cauldron-body{
+  background:linear-gradient(180deg,#e0243f,#c8102e 42%,#3a0814) !important;
+  border-color:#d5d9e0 !important;
+}
+.cauldron-liquid{
+  background:linear-gradient(180deg,rgba(213,217,224,.70),rgba(224,36,63,.48)) !important;
+}
+.cauldron-liquid.has-items{
+  background:linear-gradient(180deg,rgba(224,36,63,.82),rgba(224,36,63,.60)) !important;
+}
+.cauldron-rim{
+  background:linear-gradient(180deg,#d5d9e0,#e0243f) !important;
+  border-color:#ffffff !important;
+}
+.cauldron-handle{border-color:#e0243f !important}
+.cauldron-leg{background:#e0243f !important}
+.shelf-title,.fail-title{color:#f4f5f8 !important}
+.bottle-body{
+  background:linear-gradient(180deg,#4d0c1c,#4d0c1c) !important;
+  border-color:rgba(224,36,63,.55) !important;
+}
+.btn-brew,.btn-back,.sb-close{
+  background:linear-gradient(135deg,#e0243f,#e0243f) !important;
+  color:#ffffff !important;
+}
+.char-reaction,.levelup-card,.spellbook,.spell-card{
+  background:#3a0814 !important;
+  border-color:rgba(224,36,63,.50) !important;
+}
+.char-reaction .char-name,.spellbook h2,.spell-card .sc-name{
+  color:#f4f5f8 !important;
+}
+.char-reaction .char-says,.sb-count,.spell-card .sc-desc{
+  color:#ffffff !important;
+}
+.sb-progress{background:#450a18 !important}
+.sb-progress-fill{
+  background:linear-gradient(90deg,#d5d9e0,#e0243f) !important;
+}
+footer{
+  background:#2a0610 !important;
+  border-top:2px solid #e0243f !important;
+  color:#ffffff !important;
+}
+footer a,.footer-social-title{color:#f4f5f8 !important}
+.footer-social-btn{
+  background:#3a0814 !important;
+  color:#ffffff !important;
+  border:1px solid rgba(224,36,63,.5) !important;
+}
+.footer-divider{
+  background:linear-gradient(90deg,transparent,#e0243f,#4d0c1c,#e0243f,transparent) !important;
+}
+@media(max-width:900px){
+  nav ul{
+    background:#3a0814 !important;
+    border:0 !important;
+  }
+}
+</style>
+
+
+<style>
+/* NAV GEOMETRY ONLY */
+.topbar{
+  position:sticky !important;
+  top:0 !important;
+  z-index:20 !important;
+  display:flex !important;
+  justify-content:space-between !important;
+  align-items:center !important;
+  gap:18px !important;
+  padding:14px 24px !important;
+}
+.topbar .logo{
+  display:flex !important;
+  align-items:center !important;
+  gap:10px !important;
+  font-size:1.35rem !important;
+  line-height:1 !important;
+}
+.topbar .logoMark{
+  width:46px !important;
+  height:46px !important;
+  border-radius:16px !important;
+  display:grid !important;
+  place-items:center !important;
+}
+.topbar nav ul{
+  display:flex !important;
+  align-items:center !important;
+  gap:10px !important;
+  list-style:none !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+.topbar nav a{
+  font-size:1rem !important;
+  font-weight:800 !important;
+  padding:9px 15px !important;
+  border-radius:18px !important;
+  transform:none !important;
+}
+.topbar .menuBtn{
+  display:none !important;
+  padding:10px 14px !important;
+  border-radius:14px !important;
+}
+@media(max-width:900px){
+  .topbar .menuBtn{display:block !important}
+  .topbar nav ul{
+    display:none !important;
+    position:absolute !important;
+    top:76px !important;
+    right:18px !important;
+    width:230px !important;
+    flex-direction:column !important;
+    padding:14px !important;
+    border-radius:24px !important;
+  }
+  .topbar nav ul.show{display:flex !important}
+  .topbar nav a{display:block !important;text-align:center !important}
+}
+@media(max-width:560px){
+  .topbar{padding:12px !important}
+  .topbar .logo{font-size:1rem !important}
+  .topbar .logoMark{width:40px !important;height:40px !important}
+}
+</style>
+
+
+<style>
+/* MASTER FOOTER */
+footer{
+  position:relative !important;
+  z-index:1 !important;
+  background:#2a0610 !important;
+  border-top:2px solid rgba(224,36,63,.50) !important;
+  padding:38px 20px 30px !important;
+  text-align:center !important;
+  color:#ffffff !important;
+  box-shadow:0 -10px 28px rgba(69,10,24,.05) !important;
+  margin-top:70px !important;
+}
+footer a{
+  color:#f4f5f8 !important;
+  font-weight:800 !important;
+  text-decoration:none !important;
+}
+.footer-social-title{
+  font-family:"Baloo 2",sans-serif !important;
+  font-size:1rem !important;
+  letter-spacing:1px !important;
+  color:#ffffff !important;
+  margin-bottom:15px !important;
+  font-weight:800 !important;
+}
+.footer-social-row{
+  display:flex !important;
+  justify-content:center !important;
+  align-items:center !important;
+  gap:12px !important;
+  flex-wrap:wrap !important;
+  margin-bottom:18px !important;
+}
+.footer-social-btn{
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:8px !important;
+  padding:10px 16px !important;
+  border-radius:999px !important;
+  background:#3a0814 !important;
+  color:#ffffff !important;
+  font-family:"Baloo 2",sans-serif !important;
+  font-size:.95rem !important;
+  font-weight:800 !important;
+  box-shadow:0 10px 22px rgba(69,10,24,.08) !important;
+  transition:.2s ease !important;
+  border:0 !important;
+}
+.footer-social-btn:hover{
+  transform:translateY(-2px) !important;
+  color:#f4f5f8 !important;
+}
+.footer-social-btn img,
+.footer-social-btn svg{
+  width:20px !important;
+  height:20px !important;
+  flex-shrink:0 !important;
+}
+.footer-divider{
+  width:220px !important;
+  height:2px !important;
+  border-radius:20px !important;
+  background:linear-gradient(90deg,transparent,#e0243f,#e0243f,transparent) !important;
+  margin:16px auto !important;
+}
+.footer-copy{
+  font-size:.88rem !important;
+  opacity:.75 !important;
+  font-weight:700 !important;
+}
+</style>
+
+<link rel="stylesheet" href="xmas.css">
+</head>
+<body class="velvet">
+<header class="topbar">
+  <a class="logo" href="index.html">
+    <span class="logoMark">🐾</span>
+    <span>Mouse's Enchanted Adventures</span>
+  </a>
+  <nav>
+    <button class="menuBtn" onclick="toggleMenu()">Menu</button>
+    <ul id="navMenu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="product.html">Products</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a class="cafe" href="cafe-door.html">Enter Café</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero-card">
+    <div class="eyebrow">Katherina's potion bar</div>
+    <h1>Mix Your <span>Magic</span></h1>
+    <p class="page-subtitle">Tap or drag ingredients into the cauldron and brew magical spells inside Mouse's Enchanted Café.</p>
+  </section>
+
+  <div class="top-bar">
+    <div class="level-badge">
+      <span class="lvl-emoji" id="levelEmoji">🧹</span>
+      <span id="levelTitle">Apprentice</span>
+    </div>
+    <button class="book-btn" onclick="openSpellbook()">📖 Spell Book <span class="count" id="discoveredCount">0/10</span></button>
+  </div>
+
+  <div class="result-banner" id="resultBanner" style="display:none;"></div>
+
+  <section class="brew-panel">
+    <div class="brew-inner">
+      <div class="brew-area">
+        <div class="cauldron-wrap" id="cauldronWrap" ondragover="event.preventDefault()" ondrop="handleDrop(event)">
+          <div class="cauldron-glow" id="cauldronGlow"></div>
+          <div class="cauldron-body">
+            <div class="cauldron-liquid" id="cauldronLiquid">
+              <div class="bubble" style="bottom:20%;left:25%;width:10px;height:10px;--dur:2.2s;--del:0s;"></div>
+              <div class="bubble" style="bottom:35%;left:55%;width:7px;height:7px;--dur:2.8s;--del:0.5s;"></div>
+              <div class="bubble" style="bottom:10%;left:70%;width:12px;height:12px;--dur:1.8s;--del:1.2s;"></div>
+            </div>
+            <div id="floatingIngredients"></div>
+          </div>
+          <div class="cauldron-rim"></div>
+          <div class="cauldron-handle left"></div>
+          <div class="cauldron-handle right"></div>
+          <div class="cauldron-leg l1"></div>
+          <div class="cauldron-leg l2"></div>
+          <div class="cauldron-leg l3"></div>
+          <div id="steamContainer"></div>
+        </div>
+
+        <div class="selected-chips" id="selectedChips">
+          <span class="hint">Tap or drag ingredients to add them.</span>
+        </div>
+
+        <div class="brew-buttons" id="brewButtons">
+          <button class="btn-brew" id="btnBrew" disabled onclick="brewPotion()">🔮 Brew Spell</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ingredients-shelf">
+    <div class="shelf-title">✨ Ingredients ✨</div>
+    <div class="shelf-grid" id="shelfGrid"></div>
+  </section>
+
+  <a href="inside.html" class="btn-back">Back to Café</a>
+</main>
+
+<footer>
+  <div class="footer-social-title">Follow the Adventure</div>
+
+  <div class="footer-social-row">
+    <a href="https://www.facebook.com/profile.php?id=61575952349929" target="_blank" class="footer-social-btn">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook"/>
+      Facebook
+    </a>
+
+    <a href="https://www.youtube.com/@Mouse-Enchanted-Adventures" target="_blank" class="footer-social-btn">
+      <svg viewBox="0 0 24 24" fill="#FF0000" xmlns="http://www.w3.org/2000/svg">
+        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+      </svg>
+      YouTube
+    </a>
+
+    <a href="https://www.instagram.com/mousesenchantedadventures2025/" target="_blank" class="footer-social-btn">
+      Instagram
+    </a>
+
+    <a href="https://www.tiktok.com/@mouseenchantedadventures" target="_blank" class="footer-social-btn">
+      TikTok
+    </a>
+  </div>
+
+  <div class="footer-divider"></div>
+  <p class="footer-copy">&copy; 2025 Mouse's Enchanted Adventures. All rights reserved.</p>
+</footer>
+
+<div class="particles-overlay" id="particlesOverlay"></div>
+<div id="charReaction" style="display:none;"></div>
+<div id="levelupOverlay" style="display:none;"></div>
+<div id="spellbookOverlay" style="display:none;"></div>
+
+<script>
+function toggleMenu(){
+  document.getElementById("navMenu").classList.toggle("show");
+}
+const INGREDIENTS=[{id:"moonwater",name:"Moonwater",emoji:"🌙"},{id:"dragonscale",name:"Dragon Scale",emoji:"🐉"},{id:"pixiedust",name:"Pixie Dust",emoji:"✨"},{id:"frogtears",name:"Frog Tears",emoji:"🐸"},{id:"shadowroot",name:"Shadow Root",emoji:"🌿"},{id:"starlight",name:"Starlight",emoji:"⭐"},{id:"batwing",name:"Bat Wing",emoji:"🦇"},{id:"spidersilk",name:"Spider Silk",emoji:"🕸️"},{id:"mushroom",name:"Enchanted Mushroom",emoji:"🍄"},{id:"phoenix",name:"Phoenix Feather",emoji:"🔥"},{id:"crystal",name:"Crystal Shard",emoji:"💎"},{id:"thornvine",name:"Thorn Vine",emoji:"🌹"}];
+const RECIPES=[{ingredients:["moonwater","pixiedust"],name:"Glitter Storm",desc:"A shower of sparkles fills the air!",emojis:["✨","⭐","💫","🌟"],color:"#eceff4"},{ingredients:["dragonscale","phoenix"],name:"Fire Breath",desc:"WHOOOOSH! Flames everywhere!",emojis:["🔥","💥","🔥","💫"],color:"#9aa1ad"},{ingredients:["shadowroot","batwing"],name:"Invisibility Cloak",desc:"Now you see it... now you don't!",emojis:["👻","💨","🌫️","👻"],color:"#e0243f"},{ingredients:["starlight","crystal"],name:"Light Shield",desc:"A glowing bubble of protection!",emojis:["🛡️","💎","✨","🛡️"],color:"#ffffff"},{ingredients:["frogtears","mushroom"],name:"Growth Potion",desc:"Everything is getting BIGGER!",emojis:["🌱","🌿","🌳","🍀"],color:"#b9bfc9"},{ingredients:["spidersilk","thornvine"],name:"Vine Trap",desc:"Vines crawl everywhere!",emojis:["🌿","🍃","🌱","🪴"],color:"#c8102e"},{ingredients:["moonwater","shadowroot","starlight"],name:"Fog Spell",desc:"Mysterious mist rolls in...",emojis:["🌫️","💨","☁️","🌫️"],color:"#eceff4"},{ingredients:["dragonscale","crystal","phoenix"],name:"Lightning Bolt",desc:"ZAP! Crackle! BOOM!",emojis:["⚡","💥","⚡","🌩️"],color:"#9aa1ad"},{ingredients:["pixiedust","frogtears","mushroom"],name:"Animal Talk",desc:"The animals are chatting away!",emojis:["🐱","🦇","🐸","🦉"],color:"#e0243f"},{ingredients:["batwing","spidersilk","shadowroot"],name:"Zombie Rise",desc:"They're coming... and they're silly!",emojis:["🧟","💀","🖐️","🧟"],color:"#ffffff"}];
+const FAILURES=[{text:"KABOOM! Confetti explosion!",emoji:"🎉"},{text:"The cauldron BURPED!",emoji:"😂"},{text:"A rubber duck popped out!",emoji:"🦆"},{text:"Pink bubbles everywhere!",emoji:"🫧"},{text:"The cauldron sneezed!",emoji:"🤧"},{text:"It turned into sparkles!",emoji:"✨"}];
+const LEVELS=[{min:0,title:"Apprentice",emoji:"🧹"},{min:3,title:"Journeyman",emoji:"📜"},{min:5,title:"Adept",emoji:"🔮"},{min:8,title:"Master Wizard",emoji:"🧙"}];
+let cauldronItems=[],discovered=JSON.parse(localStorage.getItem("mea_discovered")||"[]"),brewing=false,hasResult=false;
+function init(){
+  renderShelf();
+  updateLevel();
+  updateCount();
+}
+function renderShelf(){
+  const grid=document.getElementById("shelfGrid");
+  grid.innerHTML="";
+  INGREDIENTS.forEach(ing=>{
+    const inC=cauldronItems.some(i=>i.id===ing.id);
+    const dis=brewing||hasResult||inC||cauldronItems.length>=3;
+    const div=document.createElement("div");
+    div.className="ingredient-bottle"+(dis?" disabled":"");
+    div.draggable=!dis;
+    div.innerHTML=`<div class="bottle-body"><div class="bottle-cork"></div>${ing.emoji}</div><span class="bottle-label">${ing.name}</span>`;
+    if(!dis){
+      div.onclick=()=>addToCauldron(ing);
+      div.ondragstart=e=>{e.dataTransfer.setData("text/plain",ing.id);};
+    }
+    grid.appendChild(div);
+  });
+}
+function renderChips(){
+  const c=document.getElementById("selectedChips");
+  c.innerHTML=cauldronItems.length===0?'<span class="hint">Tap or drag ingredients to add them.</span>':cauldronItems.map(i=>`<span class="chip">${i.emoji} ${i.name}</span>`).join("");
+}
+function renderFloating(){
+  document.getElementById("floatingIngredients").innerHTML=cauldronItems.map((ing,i)=>`<div class="floating-ingredient" style="top:${25+i*15}%;left:${20+i*20}%;--del:${i*0.3}s;">${ing.emoji}</div>`).join("");
+  document.getElementById("cauldronLiquid").className="cauldron-liquid"+(cauldronItems.length>0?" has-items":"");
+}
+function updateBrewButton(){
+  const b=document.getElementById("btnBrew");
+  if(b){
+    b.disabled=cauldronItems.length<2||brewing;
+    b.textContent=brewing?"✨ Brewing...":"🔮 Brew Spell";
+  }
+}
+function updateLevel(){
+  let l=LEVELS[0];
+  for(let i=LEVELS.length-1;i>=0;i--){
+    if(discovered.length>=LEVELS[i].min){l=LEVELS[i];break;}
+  }
+  document.getElementById("levelEmoji").textContent=l.emoji;
+  document.getElementById("levelTitle").textContent=l.title;
+  return l;
+}
+function updateCount(){
+  document.getElementById("discoveredCount").textContent=`${discovered.length}/${RECIPES.length}`;
+}
+function addToCauldron(ing){
+  if(brewing||hasResult||cauldronItems.some(i=>i.id===ing.id)||cauldronItems.length>=3)return;
+  cauldronItems.push(ing);
+  renderShelf();
+  renderChips();
+  renderFloating();
+  updateBrewButton();
+}
+function handleDrop(e){
+  e.preventDefault();
+  const id=e.dataTransfer.getData("text/plain");
+  const ing=INGREDIENTS.find(i=>i.id===id);
+  if(ing)addToCauldron(ing);
+}
+function resetBrew(){
+  cauldronItems=[];
+  hasResult=false;
+  document.getElementById("resultBanner").style.display="none";
+  document.getElementById("particlesOverlay").innerHTML="";
+  document.getElementById("charReaction").style.display="none";
+  document.getElementById("steamContainer").innerHTML="";
+  document.getElementById("cauldronLiquid").classList.remove("brewing-liq");
+  document.getElementById("cauldronGlow").classList.remove("brewing");
+  document.getElementById("brewButtons").innerHTML='<button class="btn-brew" id="btnBrew" disabled onclick="brewPotion()">🔮 Brew Spell</button>';
+  renderShelf();
+  renderChips();
+  renderFloating();
+  updateBrewButton();
+}
+function matchRecipe(ids){
+  const s=[...ids].sort();
+  return RECIPES.find(r=>{
+    const rs=[...r.ingredients].sort();
+    return rs.length===s.length&&rs.every((v,i)=>v===s[i]);
+  });
+}
+function brewPotion(){
+  if(cauldronItems.length<2||brewing)return;
+  brewing=true;
+  updateBrewButton();
+  renderShelf();
+  const liq=document.getElementById("cauldronLiquid");
+  liq.classList.add("brewing-liq");
+  document.getElementById("cauldronGlow").classList.add("brewing");
+  for(let i=0;i<3;i++){
+    const b=document.createElement("div");
+    b.className="bubble";
+    b.style.cssText=`bottom:${Math.random()*50}%;left:${15+Math.random()*70}%;width:${8+Math.random()*12}px;height:${8+Math.random()*12}px;--dur:${0.8+Math.random()}s;--del:${Math.random()*0.5}s;`;
+    liq.appendChild(b);
+  }
+  const stC=document.getElementById("steamContainer");
+  for(let i=0;i<3;i++){
+    const s=document.createElement("div");
+    s.className="steam";
+    s.textContent="💨";
+    s.style.cssText=`top:${-10-i*12}px;left:${35+i*7}%;--dur:${1.3+Math.random()}s;--del:${i*0.25}s;`;
+    stC.appendChild(s);
+  }
+  setTimeout(()=>{
+    brewing=false;
+    hasResult=true;
+    const ids=cauldronItems.map(i=>i.id);
+    const recipe=matchRecipe(ids);
+    if(recipe){showSuccess(recipe);}else{showFailure();}
+    document.getElementById("brewButtons").innerHTML='<button class="btn-brew" onclick="resetBrew()">🧹 Try Again</button>';
+    updateBrewButton();
+    renderShelf();
+  },2200);
+}
+function showSuccess(recipe){
+  const already=discovered.includes(recipe.name);
+  const oldLvl=updateLevel();
+  if(!already){
+    discovered.push(recipe.name);
+    localStorage.setItem("mea_discovered",JSON.stringify(discovered));
+  }
+  updateCount();
+  const newLvl=updateLevel();
+  const b=document.getElementById("resultBanner");
+  b.style.display="block";
+  b.innerHTML=`<div class="result-name" style="color:${recipe.color};">${recipe.name}!</div><div class="result-desc">${recipe.desc}</div>`;
+  spawnParticles(recipe.emojis);
+  if(!already&&newLvl.title!==oldLvl.title){
+    setTimeout(()=>{showLevelUp(newLvl);showReaction("🦇","Bat",`You're now a ${newLvl.title}! Squeak!`);},1200);
+  }else{
+    setTimeout(()=>{
+      const successReactions=[
+        ["🧙‍♀️","Katherina",already?"You've brewed this before. Still impressive!":`${recipe.name}! Brilliant work!`],
+        ["🦇","Bat",already?"Again? You really like that one, don't you?":`${recipe.name}! Squeak! That actually worked!`],
+        ["🧙‍♂️","Devlin",already?"I remember this one!":`${recipe.name}! How did you do that?`],
+        ["🔵","Ivera",already?"Showing off now, are we?":`${recipe.name}! Okay, I'm impressed.`],
+        ["🟣","Christan",already?"Consistent results. Very nice.":`${recipe.name}! Excellent combination.`]
+      ];
+      const r=successReactions[Math.floor(Math.random()*successReactions.length)];
+      showReaction(r[0],r[1],r[2]);
+    },600);
+  }
+}
+function showFailure(){
+  const f=FAILURES[Math.floor(Math.random()*FAILURES.length)];
+  const b=document.getElementById("resultBanner");
+  b.style.display="block";
+  b.innerHTML=`<div class="fail-emoji">${f.emoji}</div><div class="fail-title">Oops!</div><div class="result-desc">${f.text}</div>`;
+  spawnParticles(["💥","🎉","🦆","🫧","😂"]);
+  setTimeout(()=>{
+      const failReactions=[
+        ["🐱","Mouse",f.text],
+        ["🦇","Bat",`Well... that definitely did something.`],
+        ["🧙‍♂️","Devlin",`Wait, was that supposed to happen?`],
+        ["🔵","Ivera",`I'm going to pretend I didn't see that.`],
+        ["🟣","Christan",`Interesting result. Completely wrong, but interesting.`]
+      ];
+      const r=failReactions[Math.floor(Math.random()*failReactions.length)];
+      showReaction(r[0],r[1],r[2]);
+    },600);
+}
+function spawnParticles(emojis){
+  const o=document.getElementById("particlesOverlay");
+  o.innerHTML="";
+  for(let i=0;i<8;i++){
+    const p=document.createElement("div");
+    p.className="particle";
+    p.textContent=emojis[i%emojis.length];
+    p.style.cssText=`left:${30+Math.random()*40}%;top:${30+Math.random()*30}%;font-size:${16+Math.random()*14}px;--dur:${1.5+Math.random()}s;--del:${Math.random()*0.5}s;--dy:${-40-Math.random()*40}px;--dx:${-20+Math.random()*40}px;`;
+    o.appendChild(p);
+  }
+  setTimeout(()=>{o.innerHTML="";},2500);
+}
+function showReaction(emoji,name,text){
+  const el=document.getElementById("charReaction");
+  el.style.display="block";
+  el.innerHTML=`<div class="char-reaction"><span class="char-emoji">${emoji}</span><div><div class="char-name">${name}</div><div class="char-says">"${text}"</div></div></div>`;
+  setTimeout(()=>{el.style.display="none";},4000);
+}
+function showLevelUp(level){
+  const el=document.getElementById("levelupOverlay");
+  el.style.display="block";
+  el.innerHTML=`<div class="levelup-overlay" onclick="closeLevelUp()"><div class="levelup-card"><div class="lu-emoji">${level.emoji}</div><div class="lu-label">LEVEL UP!</div><div class="lu-title">${level.title}</div><div class="lu-hint">Tap to continue</div></div></div>`;
+}
+function closeLevelUp(){
+  document.getElementById("levelupOverlay").style.display="none";
+}
+function openSpellbook(){
+  const el=document.getElementById("spellbookOverlay");
+  el.style.display="block";
+  const pct=(discovered.length/RECIPES.length)*100;
+  let cards=RECIPES.map(r=>{
+    const found=discovered.includes(r.name);
+    if(found){
+      const ings=r.ingredients.map(id=>{
+        const ing=INGREDIENTS.find(i=>i.id===id);
+        return ing?ing.emoji:"?";
+      }).join(" ");
+      return`<div class="spell-card found"><div class="sc-name">${r.name}</div><div class="sc-desc">${r.desc}</div><div class="sc-ingredients">${ings}</div></div>`;
+    }else{
+      return`<div class="spell-card mystery"><div class="sc-q">❓</div><div class="sc-hint">Undiscovered spell...</div></div>`;
+    }
+  }).join("");
+  el.innerHTML=`<div class="spellbook-overlay" onclick="if(event.target===this)closeSpellbook()"><div class="spellbook"><h2>📖 Spell Book</h2><div class="sb-count">${discovered.length} of ${RECIPES.length} spells discovered</div><div class="sb-progress"><div class="sb-progress-fill" style="width:${pct}%"></div></div><div class="sb-grid">${cards}</div><button class="sb-close" onclick="closeSpellbook()">Close Book</button></div></div>`;
+}
+function closeSpellbook(){
+  document.getElementById("spellbookOverlay").style.display="none";
+}
+init();
+</script>
+<script src="xmas.js"></script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+/* ✦ Mouse's Enchanted Adventures — Holiday Jewelry Edition ✦ */
+:root{
+  --ruby:#c8102e; --cherry:#e0243f; --garnet:#8f0b21; --velvet:#3a0814; --velvet2:#5a0d20;
+  --silver:#c9ced6; --silver-d:#8d94a0; --pearl:#f4f5f8; --white:#fff; --ink:#2b1017; --soft:#6a6f7b;
+  --sheen:linear-gradient(135deg,#9aa1ad 0%,#f4f5f8 22%,#c9ced6 45%,#ffffff 62%,#aab0bb 100%);
+  --ruby-grad:linear-gradient(135deg,#e0243f,#a30c24);
+  --shadow:0 18px 44px rgba(90,13,32,.14);
+  --serif:"Cormorant Garamond","Playfair Display",Georgia,serif;
+  --sans:"Montserrat","Nunito",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);overflow-x:hidden;min-height:100vh;
+  background:radial-gradient(circle at 12% 8%,#fff 0,transparent 30%),radial-gradient(circle at 88% 20%,rgba(200,16,46,.10),transparent 32%),linear-gradient(160deg,#fff 0%,#eef0f4 55%,#fbe9ec 100%)!important;
+  font-size:17px;line-height:1.6}
+body::before,.stars,.ambient,.magic,.orb,.caterpillar{display:none!important}
+body.velvet{color:#fff;background:radial-gradient(circle at 50% -10%,#8f0b21 0,transparent 55%),linear-gradient(180deg,#5a0d20,#3a0814 70%,#2a0610)!important}
+
+/* snow & sparkle layer (xmas.js) */
+.snow{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.flake{position:absolute;top:-24px;color:#fff;text-shadow:0 0 6px rgba(160,170,190,.9),0 0 2px #8d94a0;animation:fall linear infinite;opacity:.9}
+@keyframes fall{to{transform:translate3d(var(--dx,30px),108vh,0) rotate(360deg)}}
+
+/* announcement bar */
+.promo{background:linear-gradient(90deg,var(--garnet),var(--ruby),var(--garnet));color:#fff;text-align:center;font:600 .72rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;padding:11px 12px;position:relative;z-index:61}
+.promo a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.6)}
+
+/* navigation */
+.topbar,header.topbar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:14px 34px 20px;
+  background:rgba(255,255,255,.94)!important;backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(90,13,32,.12)!important;border-bottom:1px solid var(--silver)!important}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:12px;pointer-events:none;
+  background:radial-gradient(circle at 50% 4px,var(--ruby) 0 3.5px,transparent 4.5px) 0 0/44px 12px,radial-gradient(circle at 50% 4px,#cfd4dc 0 3.5px,#8d94a0 4.2px,transparent 5px) 22px 0/44px 12px;animation:twinkle 2.4s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.55}to{opacity:1}}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)!important;font:600 1.45rem/1 var(--serif)!important;letter-spacing:.02em}
+.logoMark{width:46px!important;height:46px!important;border-radius:50%!important;display:grid;place-items:center;flex:none;color:#fff!important;
+  background:var(--ruby-grad)!important;border:3px solid #dfe2e8;box-shadow:0 0 0 1px var(--silver-d),0 8px 18px rgba(200,16,46,.35)!important}
+nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+nav a{display:block;text-decoration:none;color:var(--ink)!important;font:600 .74rem/1 var(--sans)!important;letter-spacing:.18em;text-transform:uppercase;padding:12px 14px;border-radius:0!important;border-bottom:2px solid transparent;background:none!important}
+nav a:hover{color:var(--ruby)!important;border-bottom-color:var(--ruby);background:none!important}
+nav a.cafe{background:var(--ruby-grad)!important;color:#fff!important;border-radius:999px!important;border:0;padding:12px 20px;box-shadow:0 8px 18px rgba(200,16,46,.3)}
+nav a.cafe:hover{color:#fff!important;transform:translateY(-2px)}
+.menuBtn{display:none;border:1px solid var(--ruby)!important;background:#fff!important;color:var(--ruby)!important;border-radius:999px!important;padding:10px 18px;font:700 .72rem var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+
+/* layout */
+.page,main{position:relative;z-index:1;width:min(1100px,calc(100% - 36px));margin:0 auto;padding:44px 0 70px;text-align:left}
+main.page{padding-bottom:0}
+
+/* type */
+h1{font:600 clamp(3rem,7.5vw,6.4rem)/.95 var(--serif)!important;letter-spacing:-.01em!important;color:var(--ink)!important;margin:0 0 20px!important;text-shadow:none!important}
+h1 span{display:block;font-style:italic;font-weight:500;background:linear-gradient(100deg,#8f0b21,#e0243f 40%,#a30c24);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+h2{font:600 clamp(2rem,4vw,3.2rem)/1.05 var(--serif)!important;color:var(--ink)!important;margin:0 0 14px}
+h3{font:600 1.45rem/1.2 var(--serif)!important;color:var(--garnet)!important;margin:0 0 8px}
+p{color:var(--soft)}
+body.velvet h1,body.velvet h2{color:#fff!important}
+body.velvet h1 span{background:var(--sheen);-webkit-background-clip:text;background-clip:text}
+body.velvet p{color:#f1e3e6}
+.badge,.eyebrow,.comic-new-label{display:inline-block;background:none!important;color:var(--ruby)!important;border:1px solid var(--ruby);border-radius:999px;font:700 .68rem/1 var(--sans)!important;letter-spacing:.24em;text-transform:uppercase;padding:9px 16px;margin-bottom:20px}
+body.velvet .eyebrow,body.velvet .badge{color:#fff!important;border-color:#dfe2e8}
+.section-top{text-align:center;margin:0 auto 28px}.section-top p{max-width:560px;margin:0 auto}
+.section-top h2::after,.shelf-title::after{content:"✦";display:block;font-size:.9rem;color:var(--ruby);margin-top:8px;letter-spacing:.5em}
+
+/* jewel-box cards */
+.heroText,.storyCard,.listCard,.story-card,.char-card,.product-card,.form-card,.contact-note,.cafe-note,.extra-card,.quick-note,.intro-card,.activity-card,.hero-card,.join-card,.final,.mirror,.comic-showcase{
+  background:#fff;border:1px solid var(--silver);border-radius:4px;box-shadow:var(--shadow);position:relative}
+.storyCard::before,.story-card::before,.char-card::before,.product-card::before,.form-card::before,.extra-card::before,.quick-note::before,.activity-card::before,.cafe-note::before,.contact-note::before{content:"";position:absolute;inset:6px;border:1px solid rgba(200,16,46,.28);pointer-events:none;border-radius:2px}
+.heroText,.storyCard,.listCard,.story-card,.form-card,.contact-note,.cafe-note,.extra-card,.quick-note,.intro-card,.join-card,.final,.mirror,.comic-showcase{padding:34px}
+body.velvet .intro-card,body.velvet .hero-card,body.velvet .activity-card{background:linear-gradient(160deg,#6b1024,#450a18)!important;border:1px solid #cfd4dc!important}
+body.velvet .intro-card::before,body.velvet .hero-card::before{content:"";position:absolute;inset:6px;border:1px solid rgba(255,255,255,.3);pointer-events:none}
+.hero-card{overflow:hidden}
+
+/* buttons */
+.btn,.btn-primary,.primary,.buy-btn,.comic-buy-btn,.btn-submit,.door-btn,.spin-btn,.btn-brew,.btn-back,.btn-again,.sb-close,.jp-close,.ul-close,.bet-btn,.reading-btn,.book-btn{
+  display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;border:1px solid transparent;border-radius:999px;
+  background:var(--ruby-grad)!important;color:#fff!important;font:700 .76rem/1 var(--sans)!important;letter-spacing:.18em;text-transform:uppercase;padding:16px 28px;box-shadow:0 10px 22px rgba(200,16,46,.3)!important;transition:.25s}
+.btn:hover,.buy-btn:hover,.comic-buy-btn:hover,.btn-submit:hover,.btn-back:hover,.btn-again:hover,.spin-btn:hover,.btn-brew:hover,.book-btn:hover{transform:translateY(-3px);filter:brightness(1.08)}
+.secondary,.btn-secondary{background:#fff!important;color:var(--ruby)!important;border:1px solid var(--ruby)!important;box-shadow:none!important}
+.btn-back{background:#fff!important;color:var(--ruby)!important;border:1px solid var(--silver-d)!important}
+.bet-btn{width:44px;height:44px;padding:0;font-size:1.2rem!important}
+.buttons,.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.reading-btn{background:#fff!important;color:var(--ruby)!important;border:1px solid var(--silver-d)!important;box-shadow:none!important}
+.reading-btn.active,.reading-btn:hover{background:var(--ruby-grad)!important;color:#fff!important}
+
+/* home hero */
+.hero{padding-top:90px;display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;min-height:78vh}
+.hero-copy p{font-size:1.1rem;max-width:560px}
+.heroText{border-radius:4px;background:linear-gradient(#fff,#fff) padding-box,var(--sheen) border-box;border:2px solid transparent}
+.heroText p{font-size:1.15rem;max-width:620px;margin:0 0 26px}
+.heroFloat{position:absolute;width:clamp(120px,13vw,170px);right:7%;top:0;transform:translateY(-80%);z-index:3;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(90,13,32,.25))}
+.heroArt,.hero-card-inner,.cafe-image-wrap,.scene-wrap,.frame,.team-image,.comic-feature-image{padding:12px;background:var(--sheen);border-radius:4px;box-shadow:0 26px 60px rgba(90,13,32,.22)}
+.heroArt img,.hero-card-inner img,.cafe-image-inner img,.team-image img,.comic-feature-image img,.char-image img,.product-image img{width:100%;height:auto;display:block;background:#fff;border:6px solid #fff;border-radius:2px}
+.hero-card{border:0;background:none;box-shadow:none;padding:0}
+body:not(.velvet) .hero-card{background:none}
+.hero .hero-card{padding:0}
+.quickLinks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:12px 0 54px}
+.quickLinks a{display:flex;justify-content:center;align-items:center;min-height:56px;text-decoration:none;color:var(--ruby);background:#fff;border:1px solid var(--silver-d);font:700 .74rem var(--sans);letter-spacing:.2em;text-transform:uppercase;transition:.25s}
+.quickLinks a:hover{background:var(--ruby);color:#fff;transform:translateY(-3px)}
+.story{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;margin:0 0 60px}
+.storyCard p{margin:0 0 16px}
+.castList{display:grid;gap:10px}
+.castItem{display:flex;justify-content:space-between;gap:12px;align-items:center;text-decoration:none;padding:14px 18px;background:var(--pearl);border:1px solid var(--silver);transition:.2s}
+.castItem:hover{border-color:var(--ruby);transform:translateX(4px)}
+.castItem b{font:600 1.35rem var(--serif);color:var(--garnet)}.castItem span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);text-align:right}
+.mirror{text-align:center;background:linear-gradient(160deg,#6b1024,#3a0814);border-color:#cfd4dc;max-width:760px;margin:0 auto 64px}
+.mirror h2{color:#fff!important}
+.frame{max-width:500px;margin:auto;border-radius:50%;padding:14px}
+canvas{width:100%;height:auto;display:block;border-radius:50%;background:#450a18;border:8px solid #fff}
+.final,.join-card{text-align:center;background:linear-gradient(135deg,#a30c24,#5a0d20)!important;border:1px solid #dfe2e8;margin:0 0 64px;padding:64px 28px;color:#fff}
+.final h2,.join-card h2{color:#fff!important}.final p,.join-card p{color:#fbe3e7;max-width:600px;margin:0 auto 26px}
+.final .btn,.join-card .btn{background:#fff!important;color:var(--ruby)!important}
+
+/* about / products / contact */
+.hero-copy,.contact-info,.cafe-copy{padding:10px 0}
+.story-grid,.creator-card{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:26px}
+.char-grid,.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.gift-grid{grid-template-columns:repeat(3,1fr)}
+.about-section,.shop-section{margin:0 0 70px;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.char-card,.product-card{overflow:hidden;display:flex;flex-direction:column;transition:.3s}
+.char-card:hover,.product-card:hover{transform:translateY(-6px);box-shadow:0 26px 50px rgba(200,16,46,.2)}
+.char-image,.product-image{padding:14px 14px 0}
+.char-info,.product-info{padding:20px 24px 26px;display:flex;flex-direction:column;gap:6px;flex:1}
+.product-info .badge{align-self:flex-start;margin:0 0 6px;padding:7px 12px}
+.card-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:14px;border-top:1px solid var(--silver)}
+.price{font:600 1.6rem var(--serif);color:var(--ruby)}
+.buy-btn{padding:12px 18px}
+.team-image{margin-top:26px}
+.comic-showcase{margin-top:44px;padding:36px}
+.comic-showcase-title{text-align:center;font:600 2.4rem var(--serif);margin:0}.comic-showcase-subtitle{text-align:center}
+.comic-feature{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:center;margin-top:24px}
+.comic-new-label{margin-bottom:10px}
+.quick-note{text-align:center;margin-bottom:60px}.quick-note h3{font-size:2rem!important}
+.contact-layout,.cafe-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:center;min-height:70vh}
+.form-group{margin-bottom:18px}.form-title{margin:0}
+label{display:block;font:700 .68rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--garnet);margin-bottom:8px}
+input,textarea{width:100%;padding:14px 16px;border:1px solid var(--silver-d);border-radius:2px;background:#fff;color:var(--ink);font:500 1rem var(--sans)}
+input:focus,textarea:focus{outline:0;border-color:var(--ruby);box-shadow:0 0 0 3px rgba(200,16,46,.15)}
+.extra-links{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:44px 0 60px}
+.extra-card{text-align:center}
+.contact-note,.cafe-note{margin-top:24px;background:var(--pearl)}
+
+/* café door + inside */
+.scene-wrap{border-radius:4px}.cafe-scene{position:relative;overflow:hidden;background:#fff;border:6px solid #fff}
+.cafe-scene img{width:100%;height:520px;object-fit:cover;display:block}
+.door-overlay{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:30px;background:linear-gradient(to top,rgba(58,8,20,.6),transparent 58%)}
+.door-btn{font-size:.9rem!important;padding:18px 36px;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.magic-particles{position:absolute;inset:0;pointer-events:none}
+.particle{position:absolute;border-radius:50%;animation:floatParticle var(--d,4s) var(--delay,0s) ease-in-out infinite}
+@keyframes floatParticle{50%{transform:translateY(-18px);opacity:.3}}
+.fade-out{animation:fadeOut 1s forwards}@keyframes fadeOut{to{opacity:0}}
+.cafe-image-wrap{max-width:960px;margin:0 auto 32px}
+.cafe-image-inner{overflow:hidden}.cafe-image-inner img{aspect-ratio:16/9;object-fit:contain;background:#450a18}
+.intro-card{max-width:960px;margin:0 auto 32px;text-align:center}.intro-card p{max-width:620px;margin:0 auto}
+.activities-grid{max-width:960px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.activity-card{min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;padding:28px 18px;transition:.3s}
+.activity-card:hover{transform:translateY(-6px);box-shadow:0 24px 44px rgba(0,0,0,.4)}
+.activity-icon{width:64px;height:64px;display:grid;place-items:center;border-radius:50%;font-size:30px;margin:0 auto 14px;background:var(--sheen);border:3px solid #fff}
+.activity-name{font:600 1.7rem var(--serif);color:#fff!important;margin-bottom:8px}.activity-desc{font-size:.9rem;color:#f1e3e6!important}
+
+/* games: shared velvet-room tweaks */
+.hero-card{text-align:center}
+body.velvet .hero-card{padding:34px;margin-bottom:26px}
+.subtitle,.page-subtitle{color:#f1e3e6!important;font-style:italic;font-family:var(--serif)!important;font-size:1.3rem!important}
+.shelf-title,.instruction,.milestone-title,.mystic-name,.spread-label{font-family:var(--serif)!important;color:#fff!important;letter-spacing:.06em}
+.coin-display,.level-badge,.chip,.milestone,.ingredient-bottle,.reel-window,.reels-frame,.paytable,.spellbook,.spell-card,.levelup-card,.jackpot-card,.unlock-card,.char-reaction,.result-banner,.ingredients-shelf,.brew-panel,.reading-card-detail,.reading-summary,.tarot-card,.deck-card{border-color:#cfd4dc!important}
+.machine-shell{background:var(--sheen)!important;border-radius:6px!important}
+.machine{background:linear-gradient(160deg,#6b1024,#3a0814)!important;border:6px solid #fff!important;border-radius:4px!important}
+.result-msg .msg-text,.pay-mult,.coin-value,.bet-amount,.paytable h3{color:#fff!important;font-family:var(--serif)!important}
+.pay-name,.ms-goal,.coin-label,.bet-label,.ms-label{color:#f1e3e6!important}
+
+/* footer */
+footer{position:relative;z-index:1;text-align:center;padding:44px 20px 34px;margin:0 !important;background:linear-gradient(180deg,#5a0d20,#2a0610)!important;color:#f1e3e6!important;border-top:3px solid #cfd4dc!important}
+main.page footer{margin:0 -50vw!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;width:100vw}
+footer a{color:#fff!important;text-decoration:none}
+.footer-social-title{font:600 1.5rem var(--serif);color:#fff;margin-bottom:16px;letter-spacing:.06em}
+.footer-social-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.footer-social-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border:1px solid #cfd4dc;border-radius:999px;background:rgba(255,255,255,.08)!important;color:#fff!important;font:600 .7rem var(--sans);letter-spacing:.16em;text-transform:uppercase;box-shadow:none!important;transition:.25s}
+.footer-social-btn:hover{background:#fff!important;color:var(--ruby)!important;transform:translateY(-2px)}
+.footer-social-btn img,.footer-social-btn svg{width:18px;height:18px}
+.footer-divider{width:220px;max-width:80%;height:1px;margin:16px auto;background:linear-gradient(90deg,transparent,#fff,transparent)}
+.footer-copy{font-size:.75rem;letter-spacing:.14em;color:#e6c9ce;margin:0}
+
+/* responsive */
+@media(max-width:900px){
+  .menuBtn{display:block}
+  nav{position:relative}
+  nav ul,.topbar nav ul{display:none;position:absolute;top:56px;right:0;width:240px;flex-direction:column;background:#fff!important;border:1px solid var(--silver-d);padding:12px;box-shadow:var(--shadow);z-index:70}
+  nav ul.show,.topbar nav ul.show{display:flex}nav a{text-align:center}
+  .topbar,header.topbar{padding:12px 16px 18px}.logo{font-size:1.1rem!important}
+  .hero,.story,.story-grid,.creator-card,.contact-layout,.cafe-layout,.comic-feature{grid-template-columns:1fr}
+  .char-grid,.product-grid,.gift-grid,.extra-links,.activities-grid{grid-template-columns:repeat(2,1fr)}
+  .quickLinks{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+  .char-grid,.product-grid,.gift-grid,.extra-links,.activities-grid,.quickLinks{grid-template-columns:1fr}
+  .heroText,.storyCard,.listCard,.story-card,.form-card,.final,.join-card,.comic-showcase{padding:24px 20px}
+  .heroFloat{width:105px;right:8%}.cafe-scene img{height:340px}
+  .promo{font-size:.6rem;letter-spacing:.14em}
+}
+@media(prefers-reduced-motion:reduce){.flake,.topbar::after,.door-btn{animation:none}}
